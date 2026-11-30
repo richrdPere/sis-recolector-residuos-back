@@ -72,11 +72,8 @@ const createRutaService = async ({
   const duplicate =
     await Ruta.findOne({
       where: {
-        codigo:
-          normalizedCode,
+        codigo: normalizedCode,
       },
-
-      paranoid: false,
     });
 
   if (duplicate) {
@@ -87,21 +84,29 @@ const createRutaService = async ({
     );
   }
 
-  return Ruta.create({
-    id_zona: idZona,
-    codigo: normalizedCode,
-    nombre: normalizedName,
+  try {
+    return await Ruta.create({
+      id_zona: idZona,
+      codigo: normalizedCode,
+      nombre: normalizedName,
 
-    descripcion:
-      descripcion?.trim() ||
-      null,
+      descripcion: descripcion?.trim() || null,
 
-    color,
-    estado_ruta:
-      'BORRADOR',
+      color,
+      estado_ruta: 'BORRADOR',
+      estado: true,
+    });
+  } catch (error) {
+    if (error instanceof UniqueConstraintError) {
+      throw new AppError(
+        'El código ya pertenece a una ruta no eliminada.',
+        409,
+        'ROUTE_CODE_ALREADY_EXISTS',
+      );
+    }
 
-    estado: true,
-  });
+    throw error;
+  }
 };
 
 

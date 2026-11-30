@@ -29,8 +29,6 @@ const Ruta = sequelize.define('Ruta', {
   codigo: {
     type: DataTypes.STRING(30),
     allowNull: false,
-    unique: true,
-
     set(value) {
       this.setDataValue(
         'codigo',
@@ -149,21 +147,16 @@ const Ruta = sequelize.define('Ruta', {
     indexes: [
       {
         unique: true,
-        fields: ['codigo'],
-        name:
-          'uk_rutas_codigo',
+        fields: ['codigo', 'registro_vivo'],
+        name: 'uk_rutas_codigo_vivo',
       },
       {
         fields: ['id_zona'],
-        name:
-          'idx_rutas_zona',
+        name: 'idx_rutas_zona',
       },
       {
-        fields: [
-          'estado_ruta',
-        ],
-        name:
-          'idx_rutas_estado_ruta',
+        fields: ['estado_ruta'],
+        name: 'idx_rutas_estado_ruta',
       },
       {
         fields: [

@@ -1,4 +1,4 @@
-const { Op } = require('sequelize');
+const { Op, UniqueConstraintError, } = require('sequelize');
 const db = require('../../../../database/models');
 const AppError = require('../../../../utils/app-error');
 
@@ -6,10 +6,7 @@ const AppError = require('../../../../utils/app-error');
 const getRutaByIdService = require("./get-ruta-by-id.service");
 
 // Modelos
-const {
-  Zona,
-  Ruta,
-} = db;
+const { Zona, Ruta } = db;
 
 // Utils
 const {
@@ -90,8 +87,6 @@ const updateRutaService = async (
             [Op.ne]: id,
           },
         },
-
-        paranoid: false,
       });
 
     if (duplicate) {
@@ -150,7 +145,19 @@ const updateRutaService = async (
     );
   }
 
-  await ruta.update(data);
+  try {
+    await ruta.update(data);
+  } catch (error) {
+    if (error instanceof UniqueConstraintError) {
+      throw new AppError(
+        'El código ya pertenece a una ruta no eliminada.',
+        409,
+        'ROUTE_CODE_ALREADY_EXISTS',
+      );
+    }
+
+    throw error;
+  }
 
   return getRutaByIdService(id);
 };
