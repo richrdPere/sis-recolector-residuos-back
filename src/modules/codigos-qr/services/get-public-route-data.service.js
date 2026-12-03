@@ -122,8 +122,8 @@ function publicarUbicacion(
   );
 
   const decimales = Number.isInteger(valor)
-    ? Math.min(4, Math.max(2, valor))
-    : 3;
+    ? Math.min(6, Math.max(2, valor))
+    : 6;
 
   return {
     disponible: true,
