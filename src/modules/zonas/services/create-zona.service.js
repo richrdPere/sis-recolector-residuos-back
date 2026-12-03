@@ -7,13 +7,11 @@ const { normalizeCode, normalizeText } = require('../../rutas/utils/rutas-servic
 // Auditoría
 const { prepararAuditoria } = require('../../auditoria/utils/auditar-cambio.utils');
 
-// Modelos
 const { Zona, sequelize } = db;
 
 // *********************************************************
 // SERVICE: CREAR ZONA
 // *********************************************************
-
 const createZonaService = async ({
   codigo,
   nombre,
@@ -34,11 +32,19 @@ const createZonaService = async ({
     );
   }
 
+  if (
+    descripcion !== null &&
+    typeof descripcion !== 'string'
+  ) {
+    throw new AppError(
+      'La descripción debe ser un texto o null.',
+      400,
+      'INVALID_ZONE_DESCRIPTION',
+    );
+  }
+
   return sequelize.transaction(async transaction => {
-
-    // 1. Comprobar duplicados entre zonas no eliminadas.
-
-    // Codigo
+    // 1. Validar código entre registros no eliminados.
     const codigoDuplicado = await Zona.findOne({
       attributes: ['id_zona'],
       where: {
@@ -56,7 +62,7 @@ const createZonaService = async ({
       );
     }
 
-    // Nombres
+    // 2. Validar nombre entre registros no eliminados.
     const nombreDuplicado = await Zona.findOne({
       attributes: ['id_zona'],
       where: {
@@ -74,13 +80,13 @@ const createZonaService = async ({
       );
     }
 
-    // 2. Preparar auditoría de creación.
+    // 3. Preparar auditoría.
     const auditarZona = prepararAuditoria(
       'ZONA',
       'CREAR',
     );
 
-    // 3. Crear zona.
+    // 4. Crear zona.
     const zona = await Zona.create(
       {
         codigo: normalizedCode,
@@ -92,21 +98,13 @@ const createZonaService = async ({
         centro_longitud,
         estado: true,
       },
-      {
-        transaction,
-      },
+      { transaction },
     );
 
-    // Recuperar los valores realmente persistidos.
-    await zona.reload({
-      transaction,
-    });
+    await zona.reload({ transaction });
 
-    // 4. Registrar auditoría en la misma transacción.
-    await auditarZona(
-      zona,
-      transaction,
-    );
+    // 5. Auditar dentro de la misma transacción.
+    await auditarZona(zona, transaction);
 
     return zona;
   });
