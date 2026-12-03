@@ -74,7 +74,7 @@ const getZonasPaginatedService = async ({
     limit: currentLimit,
     offset: (currentPage - 1) * currentLimit,
     order: [
-      ['id', 'DESC'],
+      ['nombre', 'DESC'],
     ],
   });
 
