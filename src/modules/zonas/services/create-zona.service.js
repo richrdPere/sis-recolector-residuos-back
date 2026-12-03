@@ -1,22 +1,14 @@
-const { Op } = require('sequelize');
-
 const db = require('../../../database/models');
 const AppError = require('../../../utils/app-error');
 
 // Utils
-const {
-  normalizeCode,
-  normalizeText,
-} = require('../../rutas/utils/rutas-service.utils');
+const { normalizeCode, normalizeText } = require('../../rutas/utils/rutas-service.utils');
 
 // Auditoría
 const { prepararAuditoria } = require('../../auditoria/utils/auditar-cambio.utils');
 
 // Modelos
-const {
-  Zona,
-  sequelize,
-} = db;
+const { Zona, sequelize } = db;
 
 // *********************************************************
 // SERVICE: CREAR ZONA
@@ -44,29 +36,41 @@ const createZonaService = async ({
 
   return sequelize.transaction(async transaction => {
 
-    // 1. Comprobar duplicados, incluyendo zonas eliminadas.
-    const duplicada = await Zona.findOne({
+    // 1. Comprobar duplicados entre zonas no eliminadas.
+
+    // Codigo
+    const codigoDuplicado = await Zona.findOne({
+      attributes: ['id_zona'],
       where: {
-        [Op.or]: [
-          { codigo: normalizedCode },
-          { nombre: normalizedName },
-        ],
+        codigo: normalizedCode,
       },
-      paranoid: false,
+      paranoid: true,
       transaction,
     });
 
-    if (duplicada) {
-      const code = duplicada.codigo === normalizedCode
-        ? 'ZONE_CODE_ALREADY_EXISTS'
-        : 'ZONE_NAME_ALREADY_EXISTS';
-
+    if (codigoDuplicado) {
       throw new AppError(
-        code === 'ZONE_CODE_ALREADY_EXISTS'
-          ? 'El código de la zona ya está registrado.'
-          : 'El nombre de la zona ya está registrado.',
+        'El código de la zona ya está registrado.',
         409,
-        code,
+        'ZONE_CODE_ALREADY_EXISTS',
+      );
+    }
+
+    // Nombres
+    const nombreDuplicado = await Zona.findOne({
+      attributes: ['id_zona'],
+      where: {
+        nombre: normalizedName,
+      },
+      paranoid: true,
+      transaction,
+    });
+
+    if (nombreDuplicado) {
+      throw new AppError(
+        'El nombre de la zona ya está registrado.',
+        409,
+        'ZONE_NAME_ALREADY_EXISTS',
       );
     }
 

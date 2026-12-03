@@ -22,8 +22,9 @@ const getBusyVehicleIds = async ({
     fecha_programada,
     hora_inicio_programada,
     hora_fin_programada,
-    excludeProgramacionId =
-    null,
+    exclude_programacion_id = null,
+    excludeProgramacionId = exclude_programacion_id,
+
 }) => {
     const where = {
         fecha_programada,
@@ -81,8 +82,8 @@ const getBusyPersonalIds = async ({
     fecha_programada,
     hora_inicio_programada,
     hora_fin_programada,
-    excludeProgramacionId =
-    null,
+    exclude_programacion_id = null,
+    excludeProgramacionId = exclude_programacion_id,
 }) => {
     const programmingWhere = {
         fecha_programada,

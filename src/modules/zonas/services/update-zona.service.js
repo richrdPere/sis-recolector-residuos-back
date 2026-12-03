@@ -97,7 +97,7 @@ const updateZonaService = async (
             [Op.ne]: id,
           },
         },
-        paranoid: false,
+        paranoid: true,
         transaction,
       });
 
@@ -136,7 +136,7 @@ const updateZonaService = async (
             [Op.ne]: id,
           },
         },
-        paranoid: false,
+        paranoid: true,
         transaction,
       });
 

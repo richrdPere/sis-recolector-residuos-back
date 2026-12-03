@@ -42,20 +42,13 @@ const getRutasByZonaService = async (idZona) => {
 
     include: [
       {
-        model:
-          RutaVersion,
-
-        as:
-          'version_vigente',
-
+        model:          RutaVersion,
+        as:          'version_vigente',
         required: false,
       },
       {
-        model:
-          RutaHorario,
-
+        model:          RutaHorario,
         as: 'horarios',
-
         where: {
           estado: true,
         },
@@ -65,7 +58,7 @@ const getRutasByZonaService = async (idZona) => {
     ],
 
     order: [
-      ['nombre', 'ASC'],
+      ['nombre', 'DESC'],
     ],
   });
 };

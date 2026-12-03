@@ -137,7 +137,6 @@ const Zona = sequelize.define('Zona', {
   codigo: {
     type: DataTypes.STRING(30),
     allowNull: false,
-    unique: true,
 
     set(value) {
       this.setDataValue(
@@ -165,7 +164,6 @@ const Zona = sequelize.define('Zona', {
   nombre: {
     type: DataTypes.STRING(120),
     allowNull: false,
-    unique: true,
 
     set(value) {
       this.setDataValue(
@@ -311,20 +309,17 @@ const Zona = sequelize.define('Zona', {
     indexes: [
       {
         unique: true,
-        fields: ['codigo'],
-        name:
-          'uk_zonas_codigo',
+        fields: ['codigo', 'registro_vivo'],
+        name: 'uk_zonas_codigo_vivo',
       },
       {
         unique: true,
-        fields: ['nombre'],
-        name:
-          'uk_zonas_nombre',
+        fields: ['nombre', 'registro_vivo'],
+        name: 'uk_zonas_nombre_vivo',
       },
       {
         fields: ['estado'],
-        name:
-          'idx_zonas_estado',
+        name: 'idx_zonas_estado',
       },
     ],
 

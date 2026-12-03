@@ -34,7 +34,7 @@ const getRutasActivasService = async () => {
     ],
 
     order: [
-      ['nombre', 'ASC'],
+      ['nombre', 'DESC'],
     ],
   });
 };

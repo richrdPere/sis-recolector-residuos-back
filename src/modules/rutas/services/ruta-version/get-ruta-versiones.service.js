@@ -58,13 +58,11 @@ const getRutaVersionesService = async (idRuta) => {
       ],
       [
         {
-          model:
-            RutaPunto,
-
+          model: RutaPunto,
           as: 'puntos',
         },
         'orden',
-        'ASC',
+        'DESC',
       ],
     ],
   });

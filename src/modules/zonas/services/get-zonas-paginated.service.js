@@ -20,11 +20,9 @@ const getZonasPaginatedService = async ({
   search = '',
   estado,
 }) => {
-  const currentPage =
-    Number(page);
+  const currentPage = Number(page);
 
-  const currentLimit =
-    Number(limit);
+  const currentLimit = Number(limit);
 
   if (
     !Number.isInteger(
@@ -45,38 +43,30 @@ const getZonasPaginatedService = async ({
   }
 
   const where = {};
-  const searchValue =
-    normalizeText(search);
+  const searchValue = normalizeText(search);
 
   if (searchValue) {
     where[Op.or] = [
       {
         codigo: {
-          [Op.like]:
-            `%${searchValue}%`,
+          [Op.like]: `%${searchValue}%`,
         },
       },
       {
         nombre: {
-          [Op.like]:
-            `%${searchValue}%`,
+          [Op.like]: `%${searchValue}%`,
         },
       },
       {
         descripcion: {
-          [Op.like]:
-            `%${searchValue}%`,
+          [Op.like]: `%${searchValue}%`,
         },
       },
     ];
   }
 
-  if (
-    estado !== undefined &&
-    estado !== ''
-  ) {
-    where.estado =
-      parseBoolean(estado);
+  if (estado !== undefined && estado !== '') {
+    where.estado = parseBoolean(estado);
   }
 
   const { count, rows } = await Zona.findAndCountAll({
@@ -84,7 +74,7 @@ const getZonasPaginatedService = async ({
     limit: currentLimit,
     offset: (currentPage - 1) * currentLimit,
     order: [
-      ['nombre', 'ASC'],
+      ['nombre', 'DESC'],
     ],
   });
 

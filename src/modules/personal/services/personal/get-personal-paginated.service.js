@@ -3,17 +3,11 @@ const db = require('../../../../database/models',);
 const AppError = require('../../../../utils/app-error',);
 
 // Modelos
-const {
-  PersonalOperativo,
-} = db;
-
+const { PersonalOperativo } = db;
 
 // Utils
 const getPersonalIncludes = require('../../utils/personal/personal_includes.utils');
-
-const {
-  parseBoolean,
-} = require('../../utils/personal/personal.util');
+const { parseBoolean } = require('../../utils/personal/personal.util');
 
 const {
   TIPOS_CONTRATO,
@@ -165,16 +159,11 @@ const getPersonalPaginatedService = async ({
     // subQuery: false,
     limit: limite,
     offset,
-    order: [
-      [
-        'created_at',
-        'DESC',
-      ],
+    order: [['created_at', 'DESC'],
     ],
   });
 
-  const totalPages =
-    Math.ceil(count / limite);
+  const totalPages = Math.ceil(count / limite);
 
   return {
     items: rows,

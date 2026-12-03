@@ -93,6 +93,14 @@ const createPersonalService = async ({
     );
   }
 
+  if (estado_laboral === 'CESADO' && !fecha_salida) {
+    throw new AppError(
+      'Debe registrar la fecha de salida cuando el trabajador está cesado.',
+      400,
+      'TERMINATION_DATE_REQUIRED',
+    );
+  }
+
   const usuario = await Usuario.findByPk(
     idUsuario,
     {

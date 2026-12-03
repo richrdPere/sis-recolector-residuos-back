@@ -181,6 +181,11 @@ async function encolar({
   fechaExpiracion,
   transaction,
 }) {
+
+  if (process.env.PUBLIC_WEB_PUSH_ENABLED === 'false') {
+    return 0;
+  }
+
   const preferencia = PREFERENCIAS[evento];
 
   // No enviar proximidad ni eventos de un domicilio particular.
@@ -298,9 +303,11 @@ async function procesar() {
     errores: 0,
   };
 
-  const origen = new URL(
-    process.env.PUBLIC_WEB_URL,
-  );
+  if (process.env.PUBLIC_WEB_PUSH_ENABLED === 'false') {
+    return resumen;
+  }
+
+  const origen = new URL(process.env.PUBLIC_WEB_URL);
 
   if (origen.protocol !== 'https:') {
     throw new Error(

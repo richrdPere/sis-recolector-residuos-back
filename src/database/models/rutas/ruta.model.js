@@ -1,10 +1,5 @@
-const {
-  DataTypes,
-} = require('sequelize');
-
-const sequelize = require(
-  '../../../config/database',
-);
+const { DataTypes } = require('sequelize');
+const sequelize = require('../../../config/database');
 
 const Ruta = sequelize.define('Ruta', {
   id_ruta: {
@@ -66,14 +61,11 @@ const Ruta = sequelize.define('Ruta', {
 
     validate: {
       notEmpty: {
-        msg:
-          'El nombre de la ruta es obligatorio.',
+        msg: 'El nombre de la ruta es obligatorio.',
       },
-
       len: {
         args: [2, 120],
-        msg:
-          'El nombre debe tener entre 2 y 120 caracteres.',
+        msg: 'El nombre debe tener entre 2 y 120 caracteres.',
       },
     },
   },
@@ -101,12 +93,8 @@ const Ruta = sequelize.define('Ruta', {
 
     validate: {
       is: {
-        args: [
-          /^#[0-9A-Fa-f]{6}$/,
-        ],
-
-        msg:
-          'El color debe tener formato hexadecimal.',
+        args: [/^#[0-9A-Fa-f]{6}$/],
+        msg: 'El color debe tener formato hexadecimal.',
       },
     },
   },

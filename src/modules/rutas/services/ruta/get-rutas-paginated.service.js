@@ -3,19 +3,10 @@ const db = require('../../../../database/models');
 const AppError = require('../../../../utils/app-error');
 
 // Modelos
-const {
-  Zona,
-  Ruta,
-  RutaVersion,
-} = db;
+const { Zona, Ruta, RutaVersion } = db;
 
 // Utils
-const {
-  validateId,
-  parseBoolean,
-  normalizeText,
-  validateEnum,
-} = require('../../utils/rutas-service.utils');
+const { validateId, parseBoolean, normalizeText, validateEnum } = require('../../utils/rutas-service.utils');
 
 // Constans
 const ESTADOS_RUTA = [
@@ -35,11 +26,9 @@ const getRutasPaginatedService = async ({
   estado,
   estado_ruta,
 }) => {
-  const currentPage =
-    Number(page);
+  const currentPage = Number(page);
 
-  const currentLimit =
-    Number(limit);
+  const currentLimit = Number(limit);
 
   if (
     !Number.isInteger(
@@ -69,10 +58,7 @@ const getRutasPaginatedService = async ({
       );
   }
 
-  if (
-    estado !== undefined &&
-    estado !== ''
-  ) {
+  if (estado !== undefined && estado !== '') {
     where.estado =
       parseBoolean(estado);
   }
@@ -87,40 +73,32 @@ const getRutasPaginatedService = async ({
         'INVALID_ROUTE_STATUS',
     });
 
-    where.estado_ruta =
-      estado_ruta;
+    where.estado_ruta = estado_ruta;
   }
 
-  const searchValue =
-    normalizeText(search);
+  const searchValue = normalizeText(search);
 
   if (searchValue) {
     where[Op.or] = [
       {
         codigo: {
-          [Op.like]:
-            `%${searchValue}%`,
+          [Op.like]: `%${searchValue}%`,
         },
       },
       {
         nombre: {
-          [Op.like]:
-            `%${searchValue}%`,
+          [Op.like]: `%${searchValue}%`,
         },
       },
       {
         '$zona.nombre$': {
-          [Op.like]:
-            `%${searchValue}%`,
+          [Op.like]: `%${searchValue}%`,
         },
       },
     ];
   }
 
-  const {
-    count,
-    rows,
-  } =
+  const { count, rows } =
     await Ruta.findAndCountAll({
       where,
 
@@ -138,11 +116,9 @@ const getRutasPaginatedService = async ({
           ],
         },
         {
-          model:
-            RutaVersion,
+          model: RutaVersion,
 
-          as:
-            'version_vigente',
+          as: 'version_vigente',
 
           required: false,
 
@@ -161,8 +137,7 @@ const getRutasPaginatedService = async ({
 
       limit: currentLimit,
 
-      offset:
-        (currentPage - 1) *
+      offset: (currentPage - 1) *
         currentLimit,
 
       order: [
@@ -170,10 +145,7 @@ const getRutasPaginatedService = async ({
       ],
     });
 
-  const totalPages =
-    Math.ceil(
-      count / currentLimit,
-    );
+  const totalPages = Math.ceil(count / currentLimit);
 
   return {
     items: rows,
